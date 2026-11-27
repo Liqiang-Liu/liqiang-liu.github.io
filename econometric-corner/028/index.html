@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #28 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #28</h1><p class="article-subtitle">Doubly Robust Inference in Causal Latent Factor Models</p><div class="meta">Featured paper: Abadie, Agarwal, Dwivedi &amp; Shah (2024)</div></header><div class="article-body"><p>This week, let’s look at a novel framework from the cited work for estimating average treatment effects in settings with many outcome measurements across many units in the presence of unobserved confounding.</p>
+<p><strong>Motivation</strong></p>
+<p>Data-rich environments arise from digital platforms, electronic medical records, IoT devices, and other real-time systems that capture economic and social behavior with unprecedented scope and detail. While some variables can be safely treated as predetermined relative to platform treatments, most are outcomes affected by treatments, latent customer preferences, and unobserved product features.</p>
+<p><strong>Question</strong></p>
+<p>How can we estimate average treatment effects when unobserved confounding is present in such data-rich settings?</p>
+<p><strong>Common method</strong></p>
+<p><em>Outcome-based method.</em> That is, imputing the missing potential outcomes. For example,</p>
+<ol>
+<li>Synthetic control method and its variants.</li>
+<li>Latent factor framework.</li>
+<li>Matrix completion methods.</li>
+</ol>
+<p><em>Assignment-based method.</em> That is, estimating the probability of receiving treatment and adjust for missing potential outcomes by weighting observed outcomes inversely to the probability of missingness. For example,</p>
+<ol>
+<li>Inverse probability weighting estimators.</li>
+<li>Semiparametric difference-in-differences estimators.</li>
+<li>Semiparametric instrumental variable estimators.</li>
+</ol>
+<p><strong>This cited paper</strong></p>
+<p><em>key idea.</em> If each element of a high-dimensional outcome vector is influenced by a common low-dimensional set of unobserved confounders, it is possible to remove the influence of the confounders and identify treatment effects.</p>
+<p>A novel doubly-robust estimator under a latent factor framework.</p>
+<ul>
+<li>While the no-spillover assumption is maintained, the framework allows a single treatment to affect multiple outcomes.</li>
+<li>This estimator leverages information on both the outcome process and the treatment assignment mechanism under the framework.</li>
+<li>It combines outcome imputation and inverse probability weighting with a new cross-fitting approach (<em>Cross-Fitted-MC</em>: A meta-cross-fitting algorithm) for matrix completion.</li>
+</ul>
+<p>The authors find:</p>
+<ul>
+<li>Their proposed estimator has better finite-sample guarantees than alternative outcome-based and assignment-based estimators.</li>
+<li>Their estimator is approximately Gaussian, asymptotically unbiased, and converges at a parametric rate, under provably valid error rates for matrix completion, irrespective of other properties of the matrix completion algorithm used for estimation.</li>
+</ul>
+<p>Check out the technical details, algorithms (<em>Cross-Fitted-MC</em> and <em>Cross-Fitted-SVD</em>), extensions to panel models, and simulation results.</p>
+<h2>Reference:</h2>
+<p>Abadie, A., Agarwal, A., Dwivedi, R., &amp; Shah, A. (2024). Doubly robust inference in causal latent factor models. <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2402.11652">arXiv:2402.11652</a>.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/027/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/029/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

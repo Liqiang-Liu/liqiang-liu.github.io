@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #20 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #20</h1><p class="article-subtitle">Heterogeneous Treatment Effects in Regression Discontinuity Designs</p><div class="meta">Featured paper: Calonico et al. (2025)</div></header><div class="article-body"><p>While the average causal effect offers a high-level view of a treatment’s impact, uncovering heterogeneity across covariates is key for testing substantive hypotheses and tailoring policy. Understanding how effects vary by subpopulation helps evaluate fairness, design targeted interventions, and optimize social outcomes.</p>
+<p>In this week’s post, we explore covariate-based heterogeneity analysis in <em>RD designs</em> using a standard, tractable local least squares framework with covariate interactions</p>
+<h2>Challenge</h2>
+<p>Extending RD estimation and inference to capture heterogeneous treatment effects poses a high-dimensional, nonparametric challenge. While theoretically feasible, it's often impractical without model restrictions.</p>
+<h2>Scope</h2>
+<p>The cited paper focuses on a locally weighted least squares regression model with full linear-in-parameters interactions with pretreatment covariates (discrete or continuous),</p>
+<p>Ŷᵢ = α̂ + θ̂Tᵢ + λ̂′<strong>W</strong>ᵢ + ξ̂′Tᵢ <strong>W</strong>ᵢ + ω̂₁Xᵢ</p>
+<ul>
+<li>ω̂₂TᵢXᵢ + ω̂′₃Xᵢ <strong>W</strong>ᵢ + ω̂′₄TᵢXᵢ <strong>W</strong>ᵢ (1)</li>
+</ul>
+<p><strong>Estimand:</strong> CATE</p>
+<h2>Assumptions:</h2>
+<ul>
+<li>A1 (Sharp RD Design): Standard sharp RD design with additional pretreatment covariates <strong>W</strong> and modified regularity conditions.</li>
+<li>A2 (Local CATE Structure): the potential outcomes follow a local semilinear-in-<strong>W</strong>-parameters model (<em>provides a causal interpretation for the estimation in</em> (1)).</li>
+</ul>
+<p><strong>Theorem:</strong> A1 and A2, along with additional conditions, establish that the regression fit in (1) correctly captures the heterogeneous causal effects in RD designs.</p>
+<p>The authors present formal methods for estimation and inference of heterogeneous RD treatment effects, developing optimal bandwidth selection, point estimation, and robust bias-corrected inference.</p>
+<ul>
+<li>They show that the optimal bandwidth depends on the specific inference target, leading to different optimal choices for average effects, subgroups, and tests of group differences. Rather than relying on ad-hoc bandwidth selection in heterogeneity analysis, the authors aim to standardize empirical practice by identifying conditions under which a single bandwidth can be validly applied across the entire analysis.</li>
+</ul>
+<p>Lastly, they illustrate their methodological results by revisiting the analysis of how political turnover in Brazilian mayoral elections affects public service provision, highlighting the importance of clearly understanding how to capture heterogeneity within the econometric model.</p>
+<p>Check it out!</p>
+<h2>Reference:</h2>
+<p>Calonico, S., Cattaneo, M. D., Farrell, M. H., Palomba, F., &amp; Titiunik, R. (2025). <a href="https://arxiv.org/abs/2503.13696"><em>Heterogeneous treatment effects in regression discontinuity designs</em></a> (No. 2503.13696).</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/019/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/021/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

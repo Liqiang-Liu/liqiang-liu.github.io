@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #29 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #29</h1><p class="article-subtitle">Choosing What to Learn: Combining Experimental and Observational Evidence</p><div class="meta">Featured paper: Epanomeritakis &amp; Viviano (2025)</div></header><div class="article-body"><p>This week, let’s explore a new working paper that develops a unified framework for designing experiments to combine external estimates, allowing researchers to answer questions in complex scenarios that go beyond (local) experimental effects.</p>
+<p><strong>Motivation</strong></p>
+<p>Practical constraints often limit experiments to estimating localized effects—like effects at a specific site, or for certain subpopulations. However, these local effects are often insufficient for answering broader questions about external validity, generalizability, or equilibrium impacts.</p>
+<p><strong>Common solution</strong></p>
+<ul>
+<li>To complement localized experiments with external evidence—such as reduced-form or structural observational estimates and trials in other settings—with the goal of estimating complex counterfactuals that no single experiment can fully identify.</li>
+<li>A design question: Given experimental feasibility constraints, which experiments (i.e., which parameters/effects are the most valuable to learn) should be run, and how, when their results will be combined with external evidence to estimate counterfactuals?</li>
+</ul>
+<p><strong>This cited paper</strong></p>
+<p><em>Object:</em> Develop a framework for designing experiments to be used alongside external evidence, including reduced-form or structural estimates (potentially biased and unknown ex ante) and results from experiments in other settings</p>
+<p><em>Criterion for choosing the estimator and the design:</em> A minimax proportional regret criterion that compares the MSE of a candidate design to that of an oracle that knows the worst-case bias.</p>
+<p><em>Key result:</em> The optimal design balances the design’s variance normalized by the smallest achievable variance (variance gap) and its worst case bias normalized by the smallest attainable bias (bias gap).</p>
+<p><em>A procedure to determine:</em></p>
+<ol>
+<li>how to combine observational and experimental evidence</li>
+<li>how to allocate precision across experiments given budget constraints</li>
+<li>which treatment arm and/or sub-population to include in the experiment with fixed experimental costs</li>
+</ol>
+<p>Check out the technical details, extensions (nonlinear and multi-valued estimands, CI-length as regret), the implementation workflow, and empirical applications in site selection and treatment-arm choice for structural estimation.</p>
+<h2>Reference:</h2>
+<p>Epanomeritakis, A., &amp; Viviano, D. (2025). Choosing What to Learn: Experimental Design when Combining Experimental with Observational Evidence. <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2510.23434">arXiv:2510.23434</a>.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/028/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/030/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

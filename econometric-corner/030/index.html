@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #30 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #30</h1><p class="article-subtitle">Causal Inference in Network Experiments</p><div class="meta">Featured paper: Gao &amp; Ding (2025)</div></header><div class="article-body"><p>To credibly evaluate causal effects, experimental or experiment-like designs are ideal. While identification usually comes from clever design features, poorly chosen estimation methods can produce biased estimates that deviate from the true estimand of interest. This week, let’s explore one such case and how to address it in the context of network experiments.</p>
+<p><strong>Network experiments do what?</strong></p>
+<p>Exploring the effects of treatments not only on treated individuals (direct effects) but also on their peers (spillover effects) and their interactions.</p>
+<p><strong>Challenge</strong></p>
+<p>Requires specific assumptions about the extent of interference. E.g.,</p>
+<ul>
+<li>Assume correctly specified exposure mappings for inference (treatment assignment vector affects potential outcomes through a low-dimensional function)</li>
+<li>Assume “partial interference” (units are partitioned into distinct clusters, with interference restricted to occur only among units within the same cluster)</li>
+<li>Assume “approximate neighborhood interference” (treatments assigned to individuals farther from the focal unit exert smaller, though potentially nonzero, effects on its response)</li>
+</ul>
+<p><strong>This paper</strong></p>
+<p>The authors extend the discussion of regression estimators from a design-based perspective, with a special focus on network experiments (a single large network). Specifically, they examine the design-based properties of Hájek estimators derived from regression-based methods and their associated HAC covariance estimators.</p>
+<ul>
+<li>The design-based framework assumes that randomness arises solely from the experimental design and allows for misspecification of the regression models, which may complicate causal interpretation.</li>
+</ul>
+<p>The design-based, regression-based approach offers three notable advantages:</p>
+<ul>
+<li>it is easy to implement without too much additional programming</li>
+<li>it can provide network-robust standard errors</li>
+<li>it can incorporate covariates to improve efficiency when covariates are predictive of the outcome</li>
+</ul>
+<p>The asymptotic performance of the regression-based network HAC estimator</p>
+<p><em>Problem of network HAC estimator:</em> network HAC estimators lack a theoretical guarantee of positive semi-definiteness, have poor finite-sample properties, and can result in undercoverage of the associated CI.</p>
+<p><em>Solution:</em> a modified HAC estimator to address these challenges.</p>
+<p>The paper studies the theoretical properties of covariate adjustment (additive and fully-interacted regressions) in network experiments and demonstrates the potential efficiency gain in simulation and empirical application under reasonable data-generating processes</p>
+<p>Check out the technical details and extensions to continuous exposure mapping.</p>
+<h2>Reference:</h2>
+<p>Gao, M., &amp; Ding, P. (2025). <a href="https://doi.org/10.1016/j.jeconom.2025.106119">Causal inference in network experiments: regression-based analysis and design-based properties</a>. <em>Journal of Econometrics</em>, 252, 106119.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/029/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/031/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

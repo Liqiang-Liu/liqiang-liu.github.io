@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #27 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #27</h1><p class="article-subtitle">Instrumental Variable Estimation with First-Stage Heterogeneity</p><div class="meta">Featured paper: Abadie, Gu &amp; Shen (2024)</div></header><div class="article-body"><p>This week, let’s revisit instrumental variables (IV) methods. The cited working paper examines estimation under first-stage heterogeneity—when the correlation between an endogenous variable and an instrument differs across groups.</p>
+<p><strong>Motivating observation</strong></p>
+<p>Instrument strength often varies with sample composition. Differences in treatment details, enforcement, regional characteristics, or compliance rates can create natural first-stage heterogeneity.</p>
+<p><strong>Research question</strong></p>
+<p>Does first-stage heterogeneity in IV models affect the efficiency of estimators? If so, what new IV estimators can be introduced to improve precision while maintaining interpretability in such cases?</p>
+<p><strong>Finding&amp;Contribution</strong></p>
+<ol>
+<li><p>Sample selection based on a fixed cut-off for the first-stage correlation between an instrument and an endogenous variable leads to invalid inference for 2SLS estimators.</p>
+<ul>
+<li>This tends to produce inflated biases in second-stage IV estimators and excessively large t-statistics under the null in significance tests.</li>
+<li>Common solution 1: Use different data samples for sample selection and 2SLS estimation. 🚨 This method is generally inefficient.</li>
+<li>Common solution 2: Exploit variation in first-stage strength across groups by interacting excluded instruments with group indicators. 🚨 This approach preserves first-order efficiency but may still have substantial higher-order asymptotic bias.</li>
+</ul>
+</li>
+<li><p>This paper proposes a data-driven procedure that leverages heterogeneity in the first-stage correlation to improve the asymptotic mean squared error (MSE) of 2SLS estimators.</p>
+<p><strong>The repeated Split-Sample Select-and-interact 2SLS estimator.</strong></p>
+<p>Randomly split the data into two equal parts within each group: use one split for first-stage instrument selection (groups passing a significance test) and reweighting, and the other split for second-stage estimation; repeat this process and take the average.</p>
+<ul>
+<li>Under their setup, weighted 2SLS with estimated weights for groupwise IV strength is equivalent to performing 2SLS with the instrument interacted with the full set of group dummies.</li>
+<li>Their proposed estimator improves on the fully interacted approach by performing multiple tests of instrument strength within each group and using the asymptotic MSE of the second-stage estimator to guide the first-stage decision rules.</li>
+<li>They propose an adaptive procedure where the first-stage cut-off is chosen to minimize the asymptotic MSE of the second-stage estimator. Sample splitting is used to separate first-stage testing from second-stage estimation, reducing asymptotic bias.</li>
+</ul>
+</li>
+</ol>
+<p>Check out the technical details, simulation results, and empirical applications.</p>
+<h2>Reference:</h2>
+<p>Abadie, A., Gu, J., &amp; Shen, S. (2024). <a href="https://doi.org/10.1016/j.jeconom.2023.02.005">Instrumental variable estimation with first-stage heterogeneity</a>. <em>Journal of Econometrics</em>, 240(2), 105425.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/026/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/028/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

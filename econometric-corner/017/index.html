@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #17 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #17</h1><p class="article-subtitle">Correcting for Endogeneity in Models with Bunching</p><div class="meta">Featured paper: Caetano, Caetano &amp; Nielsen (2023)</div></header><div class="article-body"><p>Let’s continue exploring identification through the control function perspective. This week, we look at the <strong>bunching method</strong> as a way to estimate the control function—and thus, causal effects. The key feature is that the treatment variable shows bunching at a corner of its distribution. Let’s break it down.</p>
+<h2>Why Bunching Method?</h2>
+<p>While it requires bunching in the treatment, it doesn’t rely on exclusion restrictions or special data structures. Instead, it leverages testable functional and distributional shape assumptions. This makes it useful when standard selection-on-unobservables methods aren’t applicable.</p>
+<h2>Setup:</h2>
+<p>The treatment variable X linked to the latent treatment choice X* —what an individual would choose without constraints—according to,</p>
+<p><em>X = max{0, X\</em>}, with 0 &lt; P(X* &lt; 0) &lt; 1.* I.e., the nonnegativity constraint binds for whom X* ≠ X.</p>
+<p>Decompose X* as X* = Z′π + η, with Z observed characteristics and η unobserved factors.</p>
+<p>As one example, consider a linear model (though the method extends beyond linear settings):</p>
+<p><em>Y = βX + Z′γ + δη + ε</em>, where E[ε | X, Z, η] = 0</p>
+<p>here η may include unobserved confounders creating the endogeneity problem when δ ≠ 0.</p>
+<p>Then, the identification equation is therefore:</p>
+<p><strong>E</strong>[Y | X, Z] = βX + Z′(γ − πδ) + δ(X + E[X* | X* ≤ 0, Z]1(X = 0))</p>
+<h2>Intuition Behind the Bunching Method</h2>
+<p>Given the bunching observed in X, we can model treatment choice as an optimization problem with a constraint—e.g., X ≥ 0. In this setting, bunching at X = 0 occurs when some individuals face a binding constraint (i.e., X* &lt; 0), and end up at the corner solution. This feature can be leveraged to identify E[X* | X* ≤ 0, Z], as the distribution of X* | Z = z possibly behaves similarly when X* is negative and for at least some positive values, and then β is identified.</p>
+<h2>Two Classes of Distributional Shape Assumptions for Identifying E[X* | X* ≤ 0, Z]:</h2>
+<ul>
+<li>A1. Conditional Tail Symmetry</li>
+<li>A2. Conditional Location-Scale</li>
+</ul>
+<h2>Estimation Procedure:</h2>
+<p>Step 1: Estimate E[X* | X* ≤ 0, Z] parametrically or nonparametrically</p>
+<p>Step 2: Reg Y on X, Z, and the estimated correct term X + Ê[X* | X* ≤ 0, Z].</p>
+<p>The authors analyze the asymptotic behavior of the estimated coefficients, prove bootstrap consistency, and demonstrate the method’s effectiveness through a Monte Carlo study. They also provide tests identification assumptions (e.g., Distributional Assumption, Specification Tests, Additional Bunching Points) and apply the method to estimate the effect of watching TV on children’s cognitive and noncognitive skills.</p>
+<p>Check it out!</p>
+<h2>Reference:</h2>
+<p>Caetano, C., Caetano, G., &amp; Nielsen, E. (2023). <a href="https://doi.org/10.1080/07350015.2023.2252471">Correcting for Endogeneity in Models with Bunching</a>. <em>Journal of Business &amp; Economic Statistics</em>, 42(3), 851–863.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/016/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/018/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

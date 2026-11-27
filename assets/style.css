@@ -1,0 +1,122 @@
+:root{--ink:#30343b;--muted:#535c69;--accent:#002147;--paper:#fafaf8;--white:#fff;--line:#dce1e8;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#00162f}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.wrap{width:min(1120px,calc(100% - 72px));margin:0 auto}.site-header{border-bottom:1px solid var(--line);background:var(--paper)}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:91px}.brand{font:700 24px/1.1 var(--serif);letter-spacing:-.5px;text-decoration:none;color:var(--ink);white-space:nowrap}.nav{display:flex;gap:27px;align-items:center;flex-wrap:wrap}.nav a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap;position:relative;padding:12px 0}.nav a[aria-current=page]{color:var(--accent)}.nav a[aria-current=page]:after{content:'';position:absolute;height:2px;background:var(--accent);bottom:4px;left:0;right:0}.main{min-height:calc(100vh - 190px)}.hero{padding:92px 0 80px;display:grid;grid-template-columns:1.4fr .75fr;gap:76px;align-items:center}.eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 22px}.hero h1,.page-heading h1,.article h1{font-family:var(--serif);font-weight:400;letter-spacing:-2.2px;line-height:1.08;margin:0 0 24px}.hero h1{font-size:clamp(48px,6vw,84px)}.hero .lead{font-size:18px;color:var(--ink);max-width:630px;margin:0 0 28px;line-height:1.8}.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.button{display:inline-block;background:var(--accent);color:#fff;padding:12px 19px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:3px}.button:hover{background:#00162f;color:#fff}.textlink{font-weight:600;font-size:14px;text-decoration:none}.hero-art{background:#edf0f5;border:1px solid #dce1e8;aspect-ratio:1/1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.hero-art svg{width:86%;height:86%}.art-note{position:absolute;bottom:12px;left:16px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#425b76}.section{border-top:1px solid var(--line);padding:45px 0 60px}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:25px}.section-heading h2{font:400 31px/1.2 var(--serif);margin:0}.feature{display:grid;grid-template-columns:1fr .35fr;gap:35px;background:var(--white);border:1px solid var(--line);padding:30px 35px;align-items:center}.feature h3,.entry h2{font:400 20px/1.4 var(--serif);margin:5px 0 10px;letter-spacing:-.35px}.feature p,.entry p{margin:0 0 14px;color:var(--muted)}.feature h3 a,.entry h2 a{color:var(--accent);text-decoration:none}.feature h3 a:hover,.entry h2 a:hover{color:#00162f}.feature-id{border-left:1px solid var(--line);text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:130px}.feature-id strong{font:400 58px/1 var(--serif);color:var(--accent)}.feature-id span,.meta{font-size:12px;color:var(--muted)}.kicker{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--accent)}.page-heading{padding:75px 0 40px;max-width:100%}.page-heading h1{font-size:32px;letter-spacing:-0.7px}.page-heading p{font-size:18px;color:var(--muted);max-width:100%;margin:0;white-space:normal;overflow-wrap:break-word}.archive{max-width:850px;padding-bottom:75px}.entry{display:grid;grid-template-columns:94px 1fr;gap:30px;border-top:1px solid var(--line);padding:30px 0 33px}.entry-num{font:400 24px/1 var(--serif);color:var(--accent);padding-top:6px}.entry .meta{margin-top:13px}.article{max-width:760px;padding:55px 0 80px}.article h1{font-size:32px;letter-spacing:-0.7px;margin-top:27px;margin-bottom:12px}.article-subtitle{font:400 24px/1.35 var(--serif);color:var(--muted);margin:0 0 23px}.article-header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:35px}.article-body{font-size:17px;line-height:1.85}.article-body p{margin:0 0 23px}.article-body ol,.article-body ul{padding-left:25px;margin:0 0 23px}.article-body li{padding-left:5px;margin:0 0 12px}.article-body h2{font:400 22px/1.4 var(--serif);margin:36px 0 16px}.article-body img{max-width:100%;height:auto;display:block;margin:35px auto 8px;border:1px solid var(--line);background:white}.article-body code{font-size:.9em;background:#edf0f5;padding:1px 4px;overflow-wrap:anywhere}.article-body pre{overflow:auto;background:#edf0f5;padding:16px}.article-body table{width:100%;border-collapse:collapse}.article-body td,.article-body th{border:1px solid var(--line);padding:8px}.article-nav{border-top:1px solid var(--line);margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.content-block{max-width:850px;padding:0 0 75px}.content-block h2{font:400 24px/1.35 var(--serif);margin:0 0 16px}.content-block p{color:var(--muted);margin:0 0 24px}.simple-panel{border-top:1px solid var(--line);padding:29px 0}.interest-list{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 35px}.interest-list span{border:1px solid var(--line);padding:6px 13px;background:white;font-size:13px;color:var(--accent)}.contact-links{display:grid;gap:0;max-width:620px}.contact-row{border-top:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:20px}.contact-row span:last-child{color:var(--muted);font-size:14px}.footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.footer a{text-decoration:none;color:var(--muted)}.preview-banner{background:#edf0f5;color:#002147;text-align:center;font-size:12px;padding:7px 12px;border-bottom:1px solid #dce1e8}[hidden]{display:none!important}@media(max-width:800px){.wrap{width:calc(100% - 40px)}.header-inner{min-height:0;padding:21px 0 13px;display:block}.brand{display:inline-block;margin-bottom:10px}.nav{gap:19px;flex-wrap:wrap}.nav a{font-size:12px;padding:7px 0}.nav a[aria-current=page]:after{bottom:0}.hero{grid-template-columns:1fr;gap:30px;padding:57px 0 45px}.hero-art{aspect-ratio:1.65;max-height:290px}.hero-art svg{height:92%;width:92%}.hero h1{letter-spacing:-1.5px}.hero .lead{font-size:16px}.page-heading{padding:50px 0 30px}.page-heading p{font-size:16px}.feature{padding:23px;grid-template-columns:1fr}.feature-id{display:none}.section-heading{align-items:start;flex-wrap:wrap}.entry{grid-template-columns:58px 1fr;gap:15px}.entry-num{font-size:22px}.article{padding-top:34px}.article h1{letter-spacing:-0.7px}.article-subtitle{font-size:22px}.article-body{font-size:16px}.contact-row{flex-wrap:wrap}}@media print{.site-header,.footer,.article-nav,.preview-banner{display:none}.article{padding:0;max-width:none}.wrap{width:100%}body{background:#fff;color:#111}.article-body img{max-height:500px}}
+
+.hero h1.home-greeting{font-size:21px;letter-spacing:0;line-height:1.4;margin-bottom:20px}
+.header-inner{justify-content:center}.header-inner .nav{justify-content:center}
+@media(max-width:800px){.hero h1.home-greeting{font-size:19px}.header-inner .nav{justify-content:center}}
+
+/* Lifetime illustration — preserve the homepage layout with more room for the legend. */
+.hero{grid-template-columns:1.05fr 1fr;gap:40px}
+.hero-art{margin:0;aspect-ratio:auto;max-height:none;background:transparent;border:0;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.hero-art img{display:block;width:100%;height:auto;max-width:100%}
+.hero-art figcaption{max-width:95%;font:italic 16px/1.55 var(--serif);text-align:center;color:var(--accent)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px}.hero-art{max-width:760px;width:100%;margin:0 auto}.hero-art figcaption{font-size:15px}}
+
+/* Homepage latest edition — quiet editorial hierarchy. */
+.latest-feature .section-heading{margin-bottom:22px;align-items:baseline}
+.latest-feature .section-heading h2{font-size:24px;line-height:1.3;letter-spacing:-.35px}
+.latest-feature .feature h3{font-size:20px;line-height:1.35;letter-spacing:-.2px;margin:8px 0 12px}
+.latest-feature .feature p{font-size:15px;line-height:1.75;margin-bottom:15px}
+.latest-feature .feature-id strong{font-size:32px;line-height:1.08}
+.latest-feature .kicker{font-size:10px;letter-spacing:1.2px}
+.latest-feature .textlink{font-size:13px}
+@media(max-width:800px){.latest-feature .section-heading h2{font-size:24px}.latest-feature .feature h3{font-size:20px}.latest-feature .feature p{font-size:15px}}
+
+/* Investment: the dashboard uses its own responsive, isolated layout. */
+.investment-heading h1{margin-top:0}.investment-section{max-width:850px;padding:29px 0 75px;border-top:1px solid var(--line)}.investment-intro h2{font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.3;margin:0 0 16px;color:var(--accent)}.investment-intro p{font-size:16px;line-height:1.72;color:var(--muted);margin:0 0 18px;max-width:850px}.investment-intro .textlink{display:inline-block}.investment-note{font-size:12px;color:var(--muted);line-height:1.6;margin:16px 0 0}
+
+/* Consistent editorial scale: page 32, section 24, entry 20, article subheading 18. */
+.article-body h3{font:400 18px/1.45 var(--serif);margin:28px 0 12px}.article-body h4{font:600 16px/1.5 var(--sans);margin:24px 0 10px}
+
+/* Research paper and report links: distinct, accessible inline links. */
+.paper-link{font-family:var(--sans);font-size:14px;font-weight:600;color:#205c9c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+.paper-link:hover{color:#003e78;text-decoration-thickness:2px}
+.paper-link:focus-visible{outline:2px solid #205c9c;outline-offset:3px;border-radius:1px}
+
+/* Live, readable legend; preserve the original plotted trajectories. */
+.hero-art{gap:16px;align-self:center;min-width:0}
+.lifetime-chart{width:100%;max-width:560px;background:#fff;padding:0 7px 10px}
+.lifetime-chart img{width:100%;height:auto;display:block}
+.lifetime-axis{text-align:center;color:var(--accent);font:600 17px/1.35 var(--serif)}
+.curve-legend{display:grid;gap:10px;width:100%;padding:0 4px}
+.curve-key{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.curve-key strong{font:600 17px/1.35 var(--serif);color:var(--accent)}
+.curve-key p{font:400 14px/1.5 var(--sans);color:var(--ink);margin:2px 0 0}
+.curve-swatch{display:block;width:30px;margin-top:10px;border-top:3px solid #002147;border-radius:2px}
+.curve-swatch.learning{border-top:3px dashed #527FA5}
+.curve-swatch.happiness{border-color:#C49A45}
+.hero-art figcaption{font-size:15px;max-width:100%;margin-top:2px}
+@media(max-width:900px){.hero-art{max-width:560px}.curve-legend{gap:12px}}
+
+/* Macro Lens — a dedicated product entry, with a separate full-width dashboard. */
+.investment-section{max-width:100%;border-top:0;padding:0 0 75px}
+.macro-card{background:var(--white);border:1px solid var(--line);padding:32px 36px;max-width:100%;border-radius:4px}
+.macro-head{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.macro-head .kicker{margin:0 0 8px}
+.macro-head h2{font:400 24px/1.3 var(--serif);color:var(--accent);margin:0 0 10px}
+.macro-desc{margin:0;color:var(--muted);font-size:16px;line-height:1.7}
+.macro-symbol{color:var(--accent);flex-shrink:0;background:#edf0f5;border-radius:4px;padding:10px;display:grid;place-items:center}
+.macro-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:25px 0;padding:23px 0}
+.macro-features h3{font:600 16px/1.4 var(--sans);color:var(--accent);margin:0 0 6px}
+.macro-features p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+.macro-bottom{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.macro-launch{font-size:15px;padding:12px 20px;border-radius:3px;display:inline-flex;align-items:center;gap:12px}
+.macro-bottom .investment-note{margin:0;font-size:13px}
+.macro-credit{font-size:13px;font-style:italic;color:var(--muted);margin:18px 0 0}
+@media(max-width:650px){.macro-card{padding:22px}.macro-symbol{display:none}.macro-features{grid-template-columns:1fr;gap:16px}.macro-bottom{align-items:flex-start;flex-direction:column;gap:12px}}
+
+/* Contact — two full clickable cards, with understated iconography. */
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:850px;padding:0 0 75px}
+.contact-card{display:flex;align-items:flex-start;gap:16px;padding:24px;background:var(--white);border:1px solid var(--line);border-radius:4px;text-decoration:none;min-width:0;transition:border-color .18s,background-color .18s}
+.contact-card:hover{border-color:#527FA5;background:#f4f7fa}
+.contact-icon{display:grid;place-items:center;flex-shrink:0;width:43px;height:43px;background:#edf0f5;color:var(--accent);border-radius:50%}
+.contact-icon svg{width:23px;height:23px}
+.contact-card-copy{min-width:0}
+.contact-card h2{font:400 22px/1.3 var(--serif);color:var(--accent);margin:0 0 8px}
+.contact-card p{color:var(--muted);font-size:14px;overflow-wrap:anywhere;margin:0 0 17px;line-height:1.55}
+.contact-action{font-size:14px;font-weight:600;color:#205c9c;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr;gap:14px}.contact-card{padding:22px}}
+
+/* Scalable original-style homepage illustration, with live vector typography. */
+.hero-art .lifetime-vector{width:100%;height:auto;display:block;overflow:visible;flex:none}.hero-art .lifetime-mobile{display:none}.hero-art{gap:12px}
+@media(max-width:580px){.hero-art .lifetime-desktop{display:none}.hero-art .lifetime-mobile{display:block;max-width:430px}}
+
+/* Inline native disclosure; external paper links remain independently clickable. */
+.paper-disclosure summary{display:block;list-style:none;cursor:pointer}
+.paper-disclosure summary::-webkit-details-marker{display:none}
+.paper-disclosure summary h3{font:400 18px/1.4 var(--serif);color:var(--accent);margin:0}
+.abstract-toggle{font-family:var(--sans);font-size:14px;font-weight:600;color:#205c9c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;display:inline-block;margin-left:4px}
+.paper-disclosure summary:hover .abstract-toggle{color:#003e78;text-decoration-thickness:2px}
+.paper-disclosure summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.paper-authors{display:block;font:400 16px/1.72 var(--sans);color:var(--muted);margin-top:8px}
+.paper-disclosure .paper-abstract{margin:14px 0 0;line-height:1.8}
+
+.investment-heading p + p{margin-top:16px}
+
+/* Centered editorial layout: a shared reading canvas, with a narrower article measure. */
+.editorial-wrap{max-width:960px}
+.reading-wrap{max-width:780px}
+.editorial-wrap .content-block,.editorial-wrap .archive,.editorial-wrap .investment-section,.editorial-wrap .contact-grid,.reading-wrap .article{max-width:none}
+.editorial-wrap .page-heading{padding:64px 0 36px}
+.editorial-wrap .page-heading h1{margin-bottom:22px}
+.editorial-wrap .content-block{padding-bottom:44px}
+.editorial-wrap .content-block:last-child{padding-bottom:64px}
+.editorial-wrap .simple-panel{padding:24px 0}
+.editorial-wrap .investment-section{padding-top:0}
+.editorial-wrap .contact-grid{gap:22px}
+@media(max-width:800px){.editorial-wrap .page-heading{padding:44px 0 28px}.editorial-wrap .content-block{padding-bottom:30px}.editorial-wrap .content-block:last-child{padding-bottom:48px}.editorial-wrap .simple-panel{padding:21px 0}.editorial-wrap .contact-grid{gap:14px}}
+@media print{.reading-wrap{max-width:none}}
+
+/* Keep inline paper controls together with the end of the title. */
+.paper-end{white-space:nowrap}
+@media(max-width:360px){.paper-end{white-space:normal}}
+
+/* Research entries: retain category opening rule, separate papers with whitespace. */
+.editorial-wrap .content-block > article.simple-panel + article.simple-panel{border-top:0}
+
+/* Research rhythm: compact entries, generous category separation. */
+.editorial-wrap section.content-block:has(>article.simple-panel){padding-bottom:38px}
+.editorial-wrap section.content-block:has(>article.simple-panel):last-child{padding-bottom:64px}
+.editorial-wrap section.content-block > article.simple-panel{padding:12px 0}
+.editorial-wrap section.content-block > article.simple-panel:first-of-type{padding-top:18px}
+.editorial-wrap section.content-block > article.simple-panel:last-of-type{padding-bottom:0}
+@media(max-width:800px){.editorial-wrap section.content-block:has(>article.simple-panel){padding-bottom:30px}.editorial-wrap section.content-block:has(>article.simple-panel):last-child{padding-bottom:48px}.editorial-wrap section.content-block > article.simple-panel{padding:10px 0}.editorial-wrap section.content-block > article.simple-panel:first-of-type{padding-top:16px}.editorial-wrap section.content-block > article.simple-panel:last-of-type{padding-bottom:0}}

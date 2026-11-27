@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #14 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #14</h1><p class="article-subtitle">Design-Based Identification with Formula Instruments</p><div class="meta">Featured paper: Borusyak, Hull &amp; Jaravel (2024)</div></header><div class="article-body"><p>No single research design can rule over all others. Real-world questions are often complex, and as researchers, we need a diverse portfolio of research designs to manage the risk of not being able to address the questions at hand. Methods don't compete with each other; instead, they complement one another, making the pursuit of scientific truth more attainable.</p>
+<p>Let’s revisit <strong>the formula instrument</strong> this week. The cited paper reviews recent econometric tools in this setting.</p>
+<h2>Setting:</h2>
+<p>The formula instrument combines a set of observed shocks, <em>g</em>, with other predetermined variables, <em>w</em>, through a known formula. For example, Bartik instruments.</p>
+<p><em>Assumption 1: Shock Exogeneity</em></p>
+<p>Shocks are assumed to be independent of unobserved outcome errors, conditional on www (i.e., the remaining observed components, <em>s</em>, of the formula instrument, and possibly other observed covariates, <em>q</em>). In some settings, this assumption can be relaxed using the mean-independence condition.</p>
+<p><em>Assumption 2: Known design</em></p>
+<p>The distribution of shocks, given <em>w</em>, is known. In RCTs, this assumption holds trivially. In other cases, appropriate exchangeability assumptions—specifying permutations of shocks were equally likely to have occurred—are needed to justify this assumption.</p>
+<h2>Identification:</h2>
+<p>Recentering the expected instrument or controlling for the expected instrument. The idea is that shock exogeneity alone is not sufficient for formula instrument orthogonality. As a result, adjusting for the expected instrument—the confounder—is necessary for IV identification.</p>
+<h2>Summary:</h2>
+<ol>
+<li>The authors discuss how to apply the proposed methods (i.e., Recentering and Controlling) to achieve identification in various cases, providing examples to illustrate each.<ul>
+<li>Linear shift-share IV</li>
+<li>Nonlinear formula instrument</li>
+<li>Non-anonymous formula instrument</li>
+</ul>
+</li>
+<li>The authors further discuss the consistency of IV estimators that recenter or control for the expected instrument, the asymptotic inference with shift-share variables, and randomization inference (with a small number of shocks).</li>
+<li>The authors also discuss extensions to settings with heterogeneous treatment effects, multiple treatments and instruments, shock designs with estimated parameters, and panel data.</li>
+<li>Lastly, the authors compare their approach with alternative identification methods in linear models: those based on conventional assumptions of conditional treatment unconfoundedness and those relying on alternative restrictions on outcome unobservables, such as parallel trend assumptions.</li>
+</ol>
+<p>Check out this paper and its citations!</p>
+<h2>Reference:</h2>
+<p>Borusyak, K., Hull, P., &amp; Jaravel, X. (2024). <a href="https://doi.org/10.1093/ectj/utae003">Design-based identification with formula instruments: A review</a>. <em>The Econometrics Journal</em>, utae003.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/013/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/015/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

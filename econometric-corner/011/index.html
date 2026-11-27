@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #11 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #11</h1><p class="article-subtitle">Dynamic Causal Effects in A/B Testing with Reinforcement Learning</p><div class="meta">Featured paper: Shi et al. (2023)</div></header><div class="article-body"><p>Let’s continue exploring how to develop valid online experiment methods in the presence of interference. Today, we’ll focus on the interference effect over time, rather than across units. Specifically, we’ll be reviewing the cited paper, which examines the scenario where a single unit (or system) in an experiment receives a series of treatments over time.</p>
+<p>There are at least three major challenges in practice:</p>
+<p>(i) Accounting for the carryover effect when establishing causal inference.<br />
+(ii) Implementing sequential hypothesis testing to stop the experiment once a stopping rule is reached, due to time and budget constraints.<br />
+(iii) Designing the testing procedure to allow for adaptive treatment assignment.</p>
+<p>The authors' main contributions include:</p>
+<ol>
+<li><p>The authors introduce a reinforcement learning framework to address challenge (i).</p>
+<ul>
+<li><p>The new thing is that there’s a set of time-varying state confounding variables.</p>
+</li>
+<li><p>They model the state-treatment-outcome triplet by using the Markov decision process to characterize the association between treatments and outcomes over time. Specifically, the possible causal paths are as follows:</p>
+<p><em>State₍ₜ₋₁₎ → Treatment₍ₜ₋₁₎, Outcome₍ₜ₋₁₎, State₍ₜ₎;</em></p>
+<p><em>Treatment₍ₜ₋₁₎ → Outcome₍ₜ₋₁₎, State₍ₜ₎.</em></p>
+</li>
+<li><p>The long-term treatment effects are characterized by the value functions, which measure the discounted cumulative gain from a given initial state.</p>
+</li>
+</ul>
+</li>
+<li><p>They propose a sequential testing procedure to detect differences between two value functions, addressing the challenges outlined in (ii) and (iii).</p>
+<ul>
+<li>The proposed test combines reinforcement learning and sequential analysis, enabling sequential monitoring and online updating.</li>
+</ul>
+</li>
+<li><p>The authors’ proposal tackles a crucial business challenge for ride-sharing companies.</p>
+<ul>
+<li>It allows the company to evaluate different policies more accurately in the presence of carryover effects.</li>
+<li>It allows the company to end the online experiment earlier and evaluate more policies within the same time frame.</li>
+</ul>
+</li>
+</ol>
+<p>The paper also shows how effective the proposed test is through simulations and a real-world case. Check it out!</p>
+<h2>Reference:</h2>
+<p>Shi, C., Wang, X., Luo, S., Zhu, H., Ye, J., &amp; Song, R. (2023). <a href="https://doi.org/10.1080/01621459.2022.2027776">Dynamic causal effects evaluation in a/b testing with a reinforcement learning framework</a>. <em>Journal of the American Statistical Association</em>, 118(543), 2059-2071.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/010/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/012/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

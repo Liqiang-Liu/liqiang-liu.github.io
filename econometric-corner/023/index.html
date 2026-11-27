@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #23 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #23</h1><p class="article-subtitle">A Design-Based Approach to Spatial Correlation</p><div class="meta">Featured paper: Xu &amp; Wooldridge (2022)</div></header><div class="article-body"><p><strong>When treatment variables exhibit spatial correlation, what standard errors (SEs) should we use?</strong></p>
+<p>Spatial heteroskedasticity and autocorrelation consistent (SHAC) standard errors—like Conley (1999)—are widely used. However, systematic guidance on their application remains limited. This week, let’s break down a paper that offers clarity on many practical questions surrounding spatial correlation and inference.</p>
+<h2>Question:</h2>
+<p>Should SEs be adjusted for spatial correlation when treatments are spatially correlated and/or spillover effects to adjacent entities decay with distance?</p>
+<h2>Scope:</h2>
+<p>The cited working paper addresses this question by disentangling the sampling scheme, assignment design, and model specification within a finite population framework.</p>
+<ul>
+<li>This framework aligns better with real-world applications, as it’s often difficult to view data at all sites as random draws from a superpopulation with fixed locations.</li>
+<li>This framework combines sampling- and design-based uncertainty.</li>
+</ul>
+<h2>Takeaways:</h2>
+<ol>
+<li>We should report SHAC standard errors to account for spatial correlation when assignment variables (own treatment and neighbors’ treatments) are spatially correlated or spillover effects are specified in the model.</li>
+<li>However, there are <em>exceptions</em>: (1) if we independently sample a negligible portion of the population, Eicker-Huber-White (EHW) standard errors are sufficient, regardless of spatial correlation; and (2) if we sample only a small fraction of clusters from the full population, cluster-robust standard errors are adequate.</li>
+<li>The authors show that when a nontrivial fraction of the population is sampled, their finite population SHAC variance-covariance matrix of M-estimators is smaller than its superpopulation counterpart —a result conceptually similar to that of Abadie et al. (2020). (Conventional SEs are too conservative!)</li>
+</ol>
+<p>The authors compare their proposed SHAC standard errors with EHW and cluster standard errors across four simulation designs: spatial correlation at the individual level, spatial assignment at the cluster level, spillover effects, and nonlinear models.</p>
+<p>Give it a read!</p>
+<h2>Reference:</h2>
+<p>Xu, R., &amp; Wooldridge, J. M. (2022). A design-based approach to spatial correlation. <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2211.14354">arXiv:2211.14354</a>.</p>
+<p>Conley, T. G. (1999). GMM estimation with cross sectional dependence. <em>Journal of econometrics</em>, 92(1), 1-45.</p>
+<p>Müller, U. K., &amp; Watson, M. W. (2022). Spatial correlation robust inference. <em>Econometrica</em>, 90(6), 2901-2935.</p>
+<p>Abadie, A., Athey, S., Imbens, G. W., &amp; Wooldridge, J. M. (2020). Sampling-based versus design-based uncertainty in regression analysis. <em>Econometrica</em>, 88(1), 265-296.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/022/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/024/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

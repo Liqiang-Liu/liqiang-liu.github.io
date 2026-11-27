@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #31 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #31</h1><p class="article-subtitle">Design-Based Estimation Theory for Complex Experiments</p><div class="meta">Featured paper: Chang (2025)</div></header><div class="article-body"><p>Let’s build on last week’s topic and explore a new work that develops a design-based estimation theory for experiments, especially those with interference arising from spatial, network, or time proximity.</p>
+<p><strong>Recall experiment types and common estimation methods/problems</strong></p>
+<ol>
+<li>Standard designs:<ul>
+<li>Completely randomized designs, clustered randomized designs, and pairwise randomized designs</li>
+<li>Regression with (clustered) robust SEs</li>
+</ul>
+</li>
+<li>Complex designs:<ul>
+<li>Experimental designs that involve nonstandard treatment assignment mechanisms and/or interference among units due to spatial, network, or time proximity</li>
+<li>Regression can be ad hoc, making it unclear how much results depend on modeling assumptions or how to interpret them when the model is misspecified</li>
+</ul>
+</li>
+</ol>
+<p><strong>This paper</strong></p>
+<p>Falls under the design-based framework, where estimation and inference rely solely on the randomness of the treatment assignment.</p>
+<p>The author aims to provide a broadly applicable design-based estimation theory for general experimental designs</p>
+<p>The results can be applied to standard designs and complex designs</p>
+<ul>
+<li>A family of design-estimator: like IPW, Hajek, WLS, and generalized regression estimators</li>
+<li>Provide conditions for convergence to probability limits and characterize the asymptotic variances for these estimators</li>
+</ul>
+<p>The paper provides procedures to consistently and efficiently estimate the average effects of interest and procedures to consistently estimate asymptotic variance bounds (<em>in the design-based framework, the asymptotic variance is not generally identified. The solution is to estimate a variance bound, an identified quantity that is provably greater than the variance</em>)</p>
+<ul>
+<li>Offer new estimators with desirable asymptotic properties (smaller design-based asymptotic variances) and are applicable with general experimental designs</li>
+<li>The new classes of estimators are based on the class of generalized regression (GR) estimators: the Quasi-Maximum Likelihood GR estimators, the no-harm GR estimators, the optimal GR estimators, their combination (the Optimal-Imputed GR estimators)</li>
+</ul>
+<p>The paper proposes novel measures of experimental complexity, as a result of the characterization of asymptotic variances (the largest eigenvalues of the variance-covariance matrices of IPW treatment assignment indicators)</p>
+<ul>
+<li>Enable researchers to understand the strengths and weaknesses of particular experimental designs</li>
+<li>Can be used in the designing-stage of the experiment before collecting any outcome data</li>
+</ul>
+<p>Check out the technical details and simulation results.</p>
+<h2>Reference:</h2>
+<p>Chang, H. (2025). Design-based estimation theory for complex experiments. <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2311.06891">arXiv:2311.06891</a>.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/030/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #16 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #16</h1><p class="article-subtitle">Correcting Endogeneity with Copula Control Functions</p><div class="meta">Featured paper: Hu, Qian &amp; Xie (2025)</div></header><div class="article-body"><p>Instrumental variable (IV) method is a powerful design for causal inference. But what if we can't find a valid instrument or even some exogenous shock? Or what if we want to use multiple methods to cross-validate and strengthen our causal findings?</p>
+<p>This week, let’s explore an alternative method: directly modeling the dependence between the endogenous regressor and the error term. The cited paper applies <em>Copula Control Functions</em> to tackle endogeneity. Let's break it down.</p>
+<h2>Why Copula Models?</h2>
+<p>Copula models offer a flexible way to capture complex dependence structures between variables. Unlike traditional methods, they separate the modeling of marginal distributions from the dependence structure, allowing greater flexibility. They're also scalable to high-dimensional data, making them practical for real-world applications.</p>
+<h2>Setup:</h2>
+<p>As one example, consider a linear structural regression model:</p>
+<p><em>Y = μ + Pα + W′β + E = μ + Pα + W′β + (O + ξ)</em></p>
+<p>where <em>P</em> is a continuous endogenous variable, <em>W′</em> is a vector of exogenous variables, <em>O</em> is the endogenous component of <em>E</em>.</p>
+<h2>Intuition Behind:</h2>
+<p>Per Sklar’s Theorem, any joint distribution can be expressed as a copula function that links its marginal distributions. Applied here, this means the joint distribution of (<em>O</em>, <em>P</em>) conditional on <em>W</em> can be written as a copula of their marginal conditional CDFs.</p>
+<p>Under a normal distribution for <em>O</em> and the conditional Gaussian copula (GC) model for (<em>O</em>, <em>P</em>) given <em>W</em>, we can correct for endogeneity by adding a copula control term, Cₚ = Φ⁻¹(Fᵩ(p|w)), to the regression to estimate α,</p>
+<p><em>Y = μ + Pα + W′β + γCₚ + ξ</em></p>
+<h2>Identifying assumptions:</h2>
+<p>A1. The error <em>E</em> or its endogenous part <em>O</em> is normally distributed.</p>
+<p>A2. Either (<em>P</em>,<em>O</em>)|<em>W</em> or (<em>P</em>,<em>E</em>)|<em>W</em> follows a conditional GC.</p>
+<p>A3. The copula correction term Cₚ is not a linear combination of regressors (1, <em>P</em>, <em>W</em>).</p>
+<h2>Estimation Procedure:</h2>
+<p>Stage 1: Estimate the conditional CDF of <em>P</em> given <em>W</em> using a nonparametric kernel method and obtain Cₚ.</p>
+<p>Stage 2: Include Cₚ in the structural regression model to control for endogeneity and obtain consistent estimates of α.</p>
+<p>The authors conduct simulation studies to demonstrate the significant improvement in endogeneity correction offered by their method compared to existing copula control function methods. They also illustrate the application of their approach by estimating the price elasticity in the peanut butter category.</p>
+<p>Check out the papers for details!</p>
+<h2>Reference:</h2>
+<p>Hu, X., Qian, Y., &amp; Xie, H. (2025). <a href="https://www.nber.org/papers/w33607">Correcting Endogeneity via Instrument-Free Two-Stage Nonparametric Copula Control Functions (No. w33607)</a>. <em>National Bureau of Economic Research</em>.</p>
+<p>Park, S., &amp; Gupta, S. (2012). Handling endogenous regressors by joint estimation using copulas. <em>Marketing Science</em>, 31(4), 567-586.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/015/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a><a class="textlink" href="../../econometric-corner/017/index.html">Next edition →</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>
