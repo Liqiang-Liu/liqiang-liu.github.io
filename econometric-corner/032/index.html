@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #32 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #32</h1><p class="article-subtitle">Design-Based Variance Estimation for Complex Experiments</p><div class="meta">Featured paper: Klosin &amp; Roth (2026)</div></header><div class="article-body"><p>Let’s continue our exploration of design-based inference for complex experimental designs. This week, let’s look at a new working paper that generalizes several desirable properties of our old friend—the Neyman variance estimator—to settings where treatment exposures exhibit complicated dependence patterns across units.</p>
+<p><strong>Background</strong></p>
+<p>When the distribution of treatment assignments is known, either through explicit randomization or a quasi-random process, it is natural to adopt a design-based framework for statistical inference. That is, conditioning on the potential outcomes and treating treatment assignment as the sole source of randomness.</p>
+<p>Recall the three desirable properties of the Neyman variance estimator in completely randomized experiments:</p>
+<ul>
+<li>It is unbiased for an upper bound on the variance of the treatment effect estimator.</li>
+<li>Its conservativeness is proportional to the variance of individual treatment effects and thus disappears under treatment effect homogeneity.</li>
+<li>It is valid from both the design-based and the i.i.d. superpopulation sampling perspectives.</li>
+</ul>
+<p>These properties naturally extend to cluster-randomized experiments, where the conservativeness depends on treatment effect heterogeneity across clusters.</p>
+<p><strong>Challenge</strong></p>
+<p>In many empirical applications, treatment exposures exhibit more complicated dependence patterns across units. For example,</p>
+<ol>
+<li>Spatially correlated treatments.</li>
+<li>Network experiments with spillover effects.</li>
+<li>Centralized assignment mechanisms (e.g., school assignments).</li>
+<li>Experiments in two-sided markets.</li>
+<li>Complex treatment assignment mechanisms involving rerandomization, stratification, or sequential assignment.</li>
+</ol>
+<p>While Fisher randomization tests can provide valid inference for sharp null hypotheses, we are often interested in constructing confidence intervals and testing hypotheses about average treatment effects.</p>
+<p><strong>The fundamental challenge:</strong> the variance of a treatment effect estimator depends on products of potential outcomes that may not be jointly observable. Consequently, unbiased estimation of the variance is generally infeasible.</p>
+<p><strong>Research Question</strong></p>
+<p>Can we construct a variance estimator for complex experimental designs that preserves the desirable properties of the classical Neyman variance estimator?</p>
+<p><strong>This Paper’s Idea</strong></p>
+<p>The authors introduce a connected components (CC) variance estimator by exploiting the structure of jointly unobservable potential outcomes.</p>
+<p><strong>Setup</strong></p>
+<ul>
+<li>A finite population framework, where potential outcomes are treated as fixed.</li>
+<li>Known (or simulatable to arbitrary accuracy) marginal and joint probabilities of treatment exposures.</li>
+<li>A finite number of treatment exposure levels, with a correctly specified exposure mapping.</li>
+<li>The Horvitz–Thompson (inverse probability weighting) estimator for estimating causal contrasts.</li>
+</ul>
+<p>The variance of the Horvitz–Thompson estimator can be decomposed into two parts:</p>
+<ol>
+<li>Terms involving products of potential outcomes that are jointly observable with positive probability. These terms can be unbiasedly estimated using inverse probability weighting.</li>
+<li>Terms involving products of potential outcomes that are never jointly observable.</li>
+</ol>
+<p>The question then becomes how to construct an estimable upper bound on the second part without introducing excessive conservativeness.</p>
+<p><strong>The Joint Unobservability Graph</strong></p>
+<p>The authors construct a joint unobservability graph, where each node represents a relevant potential outcome and two nodes are linked if and only if the probability of jointly observing the corresponding potential outcomes is zero. The graph is then partitioned into its connected components (i.e., maximal groups of nodes in which every pair of nodes is connected, either directly or indirectly).</p>
+<p>For example,</p>
+<ol>
+<li>In a completely randomized experiment, each connected component contains the two potential outcomes of an individual unit.</li>
+<li>In a cluster-randomized experiment, each connected component contains all potential outcomes of units within a particular cluster.</li>
+<li>In experiments with spatial treatments or network interference, the connected components depend on the treatment assignment mechanism, exposure mapping, and causal contrast of interest.</li>
+</ol>
+<p>Note that the joint unobservability graph is different from the conventional dependency graph. Dependence between two treatment exposure indicators does not necessarily imply that the corresponding potential outcomes cannot be jointly observed.</p>
+<p><strong>The Connected Components (CC) Estimator</strong></p>
+<p>The proposed estimator uses inverse probability weighting to account for unequal joint observation probabilities across pairs of potential outcomes, with an additional adjustment (slack term) to compensate for the jointly unobservable pairs.</p>
+<p>The intuition behind the slack term is to exploit the structure of joint unobservability while controlling the degree of conservativeness.</p>
+<p>Specifically, the slack term is:</p>
+<ul>
+<li>1 if the two potential outcomes belong to the same connected component.</li>
+<li>−1/(C − 1) otherwise, where C is the number of connected components.</li>
+</ul>
+<p>The resulting variance estimator is unbiased for an upper bound on the true variance, with its conservativeness proportional to the variance of treatment effect sums across connected components.</p>
+<p><strong>Key Takeaways</strong></p>
+<ol>
+<li><strong>Design-based validity:</strong> The CC variance estimator is unbiased for an upper bound on the variance of the treatment effect estimator.</li>
+<li><strong>Conservativeness:</strong> The conservativeness is proportional to the variance of treatment effect sums across connected components and thus disappears when these sums are homogeneous.</li>
+<li><strong>Generalization:</strong> The CC estimator reduces to the classical Neyman variance estimator in completely randomized experiments and recovers the conventional cluster-robust variance estimator in the equal-sized cluster-randomized setting.</li>
+<li><strong>Sampling-based validity:</strong> The CC estimator is also valid under certain superpopulation sampling schemes, particularly when treatment effect sums are uncorrelated across connected components.</li>
+<li><strong>Admissibility:</strong> Within the class of quadratic-form variance estimators, no alternative valid estimator is uniformly less conservative than the CC estimator.</li>
+<li><strong>Asymptotic properties:</strong> The authors provide conditions under which the CC estimator is consistent for an upper bound on the asymptotic variance of the treatment effect estimator.</li>
+</ol>
+<p><strong>Practical Considerations</strong></p>
+<p>Compared with HAC-type variance estimators, the CC estimator does not require choosing a distance metric, bandwidth, or kernel, nor does it impose restrictions on treatment effect heterogeneity for its design-based variance bound.</p>
+<p><strong>However,</strong> the framework relies on a correctly specified exposure mapping, requires at least two connected components for the main estimator, and may be conservative when treatment effect sums are highly heterogeneous across components.</p>
+<p>I would view these approaches as complementary rather than substitutes, given their different assumptions and applicability.</p>
+<p><strong>Simulations and Empirical Applications</strong></p>
+<p>The authors demonstrate the performance of their proposed estimator through simulations and applications based on two empirical studies:</p>
+<ul>
+<li>The effects of an anti-bullying intervention in schools in the presence of peer effects.</li>
+<li>The effects of having a nearby grocery store on foot traffic to restaurants (using a synthetic dataset calibrated to the original application).</li>
+</ul>
+<p>The CC estimator performs well in terms of confidence interval coverage and, in some specifications, produces standard errors that are one-half to one-third as large as those obtained using existing alternatives.</p>
+<p>Check out the technical details, comparisons with existing variance estimators, the Bayesian interpretation of the proposed estimator, extensions to asymptotically linear estimators (including regression-based estimators) and settings with a single connected component, as well as the simulation and empirical application results.</p>
+<h2>Reference:</h2>
+<p>Klosin, S., &amp; Roth, J. (2026). Simple Standard Errors for Complicated (Quasi-) Experimental Designs. <em><a href="https://arxiv.org/abs/2610.12674">arXiv preprint arXiv:2610.12674</a></em>.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/031/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>
