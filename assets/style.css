@@ -120,3 +120,44 @@
 .editorial-wrap section.content-block > article.simple-panel:first-of-type{padding-top:18px}
 .editorial-wrap section.content-block > article.simple-panel:last-of-type{padding-bottom:0}
 @media(max-width:800px){.editorial-wrap section.content-block:has(>article.simple-panel){padding-bottom:30px}.editorial-wrap section.content-block:has(>article.simple-panel):last-child{padding-bottom:48px}.editorial-wrap section.content-block > article.simple-panel{padding:10px 0}.editorial-wrap section.content-block > article.simple-panel:first-of-type{padding-top:16px}.editorial-wrap section.content-block > article.simple-panel:last-of-type{padding-bottom:0}}
+
+/* Homepage — compact vertical spacing */
+.hero {
+    padding: 48px 0 36px;
+}
+
+.hero .lead:last-child {
+    margin-bottom: 0;
+}
+
+.section.latest-feature {
+    padding: 28px 0 32px;
+}
+
+.latest-feature .section-heading {
+    margin-bottom: 16px;
+}
+
+.latest-feature .feature {
+    padding: 24px 30px;
+}
+
+/* Compact homepage on smaller screens */
+@media (max-width: 800px) {
+    .hero {
+        padding: 28px 0 24px;
+        gap: 20px;
+    }
+
+    .hero .lead {
+        margin-bottom: 16px;
+    }
+
+    .section.latest-feature {
+        padding: 20px 0 24px;
+    }
+
+    .latest-feature .feature {
+        padding: 18px 20px;
+    }
+}
