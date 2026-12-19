@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Econometric Corner #33 | Liqiang Liu</title><meta name="description" content="Personal academic website and Econometric Corner."><link rel="stylesheet" href="../../assets/style.css">
+<!-- GoatCounter Analytics -->
+<script data-goatcounter="https://liqiang-liu.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+
+</head><body><header class="site-header"><div class="wrap header-inner"><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../research/index.html">Research</a><a href="../../econometric-corner/index.html" aria-current="page">Econometric Corner</a><a href="../../investment/index.html">Investment</a><a href="../../insights/index.html">Insights</a><a href="../../contact/index.html">Contact</a></nav></div></header><main class="main" id="main"><div class="wrap reading-wrap"><article class="article"><a class="textlink" href="../../econometric-corner/index.html">← Econometric Corner</a><header class="article-header"><h1>Econometric Corner #33</h1><p class="article-subtitle">The Economics of Multiple Hypothesis Testing</p><div class="meta">Featured paper: Viviano, Wüthrich &amp; Niehaus (2026)</div></header><div class="article-body"><p>When and to what extent should we adjust for multiple hypothesis testing (MHT)?</p>
+<p>This week, let's revisit this familiar statistical problem from a different perspective — an economic one. Specifically, let's explore a working paper that rationalizes MHT adjustments through an economic model of researchers' incentives.</p>
+<p><strong>Background</strong></p>
+<p>Multiple hypothesis testing is ubiquitous in empirical research, particularly when researchers are interested in:</p>
+<ul>
+<li>Treatment effects of multiple interventions.</li>
+<li>Treatment effect heterogeneity across subpopulations.</li>
+<li>Treatment effects on multiple outcomes.</li>
+</ul>
+<p>A well-known statistical concern is that, without MHT adjustments, the probability of making at least one Type I error generally increases with the number of hypotheses tested.</p>
+<p>Various statistical procedures have been developed to address this concern by controlling different notions of compound error rates, such as the family-wise error rate (FWER) and the false discovery rate (FDR).</p>
+<p><strong>Challenge</strong></p>
+<p>While the statistical properties of these procedures are well understood, it is less clear whether and when they are economically desirable.</p>
+<p>The fact that making more decisions increases the probability of making at least one mistake does not necessarily imply that we should change the rule for making each individual decision.</p>
+<p><strong>An important distinction:</strong> Controlling a particular statistical error rate is not necessarily equivalent to improving decision-making.</p>
+<p><strong>Research Questions</strong></p>
+<ul>
+<li>Under what conditions are MHT adjustments economically desirable?</li>
+<li>What determines the optimal degree of adjustment?</li>
+<li>Can commonly used hypothesis testing procedures be rationalized through economic fundamentals?</li>
+</ul>
+<p><strong>This Paper’s Idea</strong></p>
+<p>The authors develop an economic framework that rationalizes MHT adjustments as a solution to incentive misalignment between a researcher and a social planner.</p>
+<p>The key idea is to explicitly account for how hypothesis testing protocols shape researchers' incentives to conduct experiments.</p>
+<p><strong>The Economic Model</strong></p>
+<p>The authors consider a two-stage game between a social planner and a researcher.</p>
+<ol>
+<li>The social planner chooses and commits to a hypothesis testing protocol.</li>
+<li>Taking the protocol as given, the researcher decides whether to conduct an experiment, which hypotheses to test, and how to design the experiment by comparing the expected private benefits with the research costs.</li>
+</ol>
+<p>Consider the regulatory approval of new drugs as an example:</p>
+<ul>
+<li>The social planner (e.g., the FDA) cares about social welfare and the broader benefits of scientific research.</li>
+<li>The researcher (e.g., a pharmaceutical company) receives private benefits from obtaining regulatory approval but bears the costs of conducting clinical trials.</li>
+</ul>
+<p>The social planner faces a trade-off between two objectives:</p>
+<ul>
+<li>Limiting the potential harm arising from mistaken conclusions.</li>
+<li>Encouraging the production of socially valuable research.</li>
+</ul>
+<p>Note that the researcher pre-specifies the hypotheses and experimental design before observing the data. The framework thus abstracts from p-hacking and selective reporting.</p>
+<p><strong>Optimal Hypothesis Testing Protocols</strong></p>
+<p>Under suitable assumptions, the authors characterize uniformly globally optimal hypothesis testing protocols through two properties:</p>
+<ul>
+<li><strong>Maximin optimality:</strong> Preventing welfare losses in the worst states of the world, which is closely related to the statistical concept of size control.</li>
+<li><strong>Unbiasedness:</strong> Providing sufficient incentives for researchers to experiment when treatments are welfare-enhancing, which is closely related to the statistical concept of power.</li>
+</ul>
+<p>Interestingly, these two economic objectives provide a foundation for two familiar statistical desiderata — controlling size and achieving sufficient power.</p>
+<p><strong>Optimal MHT Adjustments</strong></p>
+<p>Under additional assumptions, including linearity of the researcher's payoff and social welfare functions, normally distributed statistics, and homogeneous variances, the authors establish the optimality of separate one-sided t-tests with appropriately chosen critical values.</p>
+<p>When all hypotheses are equally important, the design-robust optimal significance level for each test is:</p>
+<p>α(J, Σ) = C(J, Σ)/(b × |J|)</p>
+<p>where:</p>
+<ul>
+<li>|J| is the number of hypotheses tested.</li>
+<li>Σ captures features of the experimental design, such as sample size.</li>
+<li>C(J, Σ) is the cost of conducting the experiment.</li>
+<li>b is the private benefit to the researcher from rejecting a null hypothesis.</li>
+</ul>
+<p>The intuition is to prevent the expected private benefits from false discoveries alone from making experimentation profitable, while maintaining sufficient incentives to conduct socially valuable research.</p>
+<p><strong>Key Takeaways</strong></p>
+<ol>
+<li><p><strong>Fixed research costs.</strong></p><p>When research costs are invariant to the number of hypotheses tested, the optimal significance level decreases in proportion to the inverse of the number of hypotheses.</p><p>This rationalizes the classical Bonferroni correction from an economic perspective.</p></li>
+<li><p><strong>Proportional research costs.</strong></p><p>When research costs increase in proportion to the number of hypotheses tested, no MHT adjustment is needed.</p><p>The researcher has no undue incentive to test additional hypotheses because doing so is costly.</p></li>
+<li><p><strong>A mixture of fixed and variable research costs.</strong></p><p>When research costs consist of both fixed costs and costs proportional to the number of hypotheses, some MHT adjustment is warranted, but less than that implied by the classical Bonferroni correction.</p></li>
+<li><p><strong>Experimental design matters.</strong></p><p>The optimal significance level also depends on other features of the experimental design that affect research costs, such as sample size.</p></li>
+<li><p><strong>The choice of compound error rate matters.</strong></p><p>The economic justification for controlling different compound error rates depends on the structure of the researcher's private benefits.</p><p>For example, average size control emerges when the researcher receives an additive benefit from each hypothesis rejection, whereas weak FWER control emerges when the researcher receives a fixed benefit from obtaining at least one rejection.</p></li>
+</ol>
+<p><strong>Empirical Applications</strong></p>
+<p>The authors illustrate the quantitative implications of their framework using research cost data from two settings:</p>
+<ul>
+<li>Clinical trials in the drug approval process.</li>
+<li>Experimental program evaluation in economics.</li>
+</ul>
+<p>In the clinical trial application, assuming a significance level of 5% for a single hypothesis, the model implies optimal significance levels of:</p>
+<ul>
+<li>3.2% when testing two hypotheses.</li>
+<li>2.6% when testing three hypotheses.</li>
+<li>Approaching 1.4% as the number of hypotheses increases indefinitely.</li>
+</ul>
+<p>By comparison, the corresponding significance levels under the Bonferroni correction are 2.5%, 1.7%, and approaching zero, respectively.</p>
+<p>These applications suggest that some MHT adjustment is economically warranted, but conventional adjustments may be overly conservative.</p>
+<p><strong>Practical Considerations</strong></p>
+<p>What I find particularly interesting about this paper is that it shifts our attention from purely statistical considerations to the underlying economic environment in which research is conducted.</p>
+<p>Rather than mechanically adjusting for the number of hypotheses tested, we may also want to consider the costs of testing additional hypotheses, researchers' incentives, and the objectives of the decision-making process.</p>
+<p>Of course, these conclusions should be interpreted in light of the assumptions underlying the economic model. In particular, the main analysis focuses on multiple treatments and/or subpopulations rather than multiple outcomes.</p>
+<p>Check out the technical details, extensions to imperfectly informed researchers, heterogeneous variances, two-sided hypothesis testing, nonlinear researcher payoffs, and the empirical applications.</p>
+<h2>Reference:</h2>
+<p>Viviano, D., Wüthrich, K., &amp; Niehaus, P. (2026). <a href="https://academic.oup.com/restud/advance-article-abstract/doi/10.1093/restud/rdag026/8678404?redirectedFrom=fulltext"><strong>A model of multiple hypothesis testing</strong></a>. <em>Review of Economic Studies</em>, rdag026.</p>
+</div><nav class="article-nav" aria-label="Edition navigation"><a class="textlink" href="../../econometric-corner/032/index.html">← Previous edition</a><a class="textlink" href="../../econometric-corner/index.html">All editions</a></nav></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>© 2026 Liqiang Liu. All rights reserved. · Curiosity as a North Star</span><a href="../../contact/index.html">Get in touch</a></div></footer></body></html>
